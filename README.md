@@ -83,7 +83,7 @@ const webnat = Webnat.of(win.webContents); // one instance per WebContents
 await win.loadURL(url);                    // call `Webnat.of` first: the page only sees what was set up before it loads
 ```
 
-`Webnat.of` does all the setup, like on the other platforms: it writes `Webnat/{version}` into the UA, listens for the page's messages, and registers the page-side bridge (a preload script) on the WebContents' session. You never register anything yourself, and you never configure `webPreferences.preload`; keep `sandbox` and `contextIsolation` on.
+`Webnat.of` does all the setup, like on the other platforms: it writes `Webnat/{version}` into the UA, listens for the page's messages, and registers the page-side bridge (a preload script) on the WebContents' session. You never register anything yourself, and you never configure `webPreferences.preload`; keep `sandbox` and `contextIsolation` on. A legacy host with `contextIsolation: false` is also supported: the preload installs the same string-only bridge directly in the main frame rather than calling `contextBridge`; this is compatibility only, not a security recommendation.
 
 ### 2. Wait for Web-side Connection
 

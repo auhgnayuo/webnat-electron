@@ -1,1 +1,1 @@
-export const WebnatVersion = '2.0.1';
+export const WebnatVersion = '2.1.0';

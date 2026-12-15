@@ -5,7 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-15
+
+### Changed
+
+- Lower `engines.node` from `>=18` to `>=16.14`, matching the Web SDK (`webnat-web` 2.1.0). The build toolchain is pinned to match: `tsup` 7.2.0 (requires `>=16.14`; tsup 8 and the `esbuild` / `rollup` it pulls in declare `>=18`) and `@types/node` ^16.18.0, so no installed package rejects Node 16.14. Runtime exports are unchanged; the generated typings differ only in the `type` modifiers on re-exports in `index.d.ts`.
+- CI now runs the full test suite on Node 16, 18 and 22 instead of 22 only.
+- The tests use the built-in test runner (`node:test`, Node >= 16.17), so Node 16.14–16.16 can install and build the package but cannot run its tests. Verified with the full `npm test` on Node 16.20.2, 18.20.8 and 26.13.1, plus `npm run test:interop` against the adjacent `webnat-web` 2.1.0 build.
+- The shared contracts stay on v1 / v2 (`contracts/v2/manifest.json` `release` remains `2.0.1`, the release that defined the v2 contract): this release does not change the wire contract.
+
+### Fixed
+
+- The preload bridge now works when the host disables context isolation (`contextIsolation: false`): the same string-only bridge is installed directly in the main frame instead of calling `contextBridge`, which throws when isolation is off. Compatibility only, not a security recommendation; keep `contextIsolation: true` (the default and the supported configuration). The iframe rules are unchanged: the bridge still belongs to the top frame only.
 
 ## [2.0.1] - 2026-10-22
 

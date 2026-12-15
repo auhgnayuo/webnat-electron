@@ -467,7 +467,7 @@ test('Webnat.of ends the connections by itself when the renderer is gone or the 
   }
 });
 
-function loadPreload({ isMainFrame }) {
+function loadPreload({ isMainFrame, contextIsolated = true }) {
   const electronPath = require.resolve('electron');
   const preloadPath = require.resolve('../dist/preload/index.cjs');
   const exposed = {};
@@ -479,19 +479,29 @@ function loadPreload({ isMainFrame }) {
   const previous = require.cache[electronPath];
   const hadIsMainFrame = Object.hasOwn(process, 'isMainFrame');
   const previousIsMainFrame = process.isMainFrame;
+  const hadContextIsolated = Object.hasOwn(process, 'contextIsolated');
+  const previousContextIsolated = process.contextIsolated;
+  const previousBridge = globalThis.__native_webnat__;
   require.cache[electronPath] = { id: electronPath, filename: electronPath, loaded: true, exports: fakeElectron };
   process.isMainFrame = isMainFrame;
+  process.contextIsolated = contextIsolated;
+  let legacyBridge;
   try {
     delete require.cache[preloadPath];
     require(preloadPath);
+    legacyBridge = globalThis.__native_webnat__;
   } finally {
     if (previous) require.cache[electronPath] = previous;
     else delete require.cache[electronPath];
     delete require.cache[preloadPath];
     if (hadIsMainFrame) process.isMainFrame = previousIsMainFrame;
     else delete process.isMainFrame;
+    if (hadContextIsolated) process.contextIsolated = previousContextIsolated;
+    else delete process.contextIsolated;
+    if (previousBridge === undefined) delete globalThis.__native_webnat__;
+    else globalThis.__native_webnat__ = previousBridge;
   }
-  return { exposed, sent };
+  return { exposed, sent, legacyBridge };
 }
 
 test('preload exposes only the postMessage proxy and forwards strings on the native channel', () => {
@@ -499,6 +509,16 @@ test('preload exposes only the postMessage proxy and forwards strings on the nat
 
   assert.deepEqual(Object.keys(exposed), ['__native_webnat__']);
   const api = exposed.__native_webnat__;
+  assert.equal(Object.keys(api).join(','), 'postMessage');
+  const payload = JSON.stringify(Message.raw('main', { x: 1 }).toDictionary());
+  api.postMessage(payload);
+  api.postMessage({ not: 'a string' });
+  assert.deepEqual(sent, [{ channel: TO_MAIN, payload }]);
+});
+
+test('preload supports legacy contextIsolation:false without calling contextBridge', () => {
+  const { exposed, sent, legacyBridge: api } = loadPreload({ isMainFrame: true, contextIsolated: false });
+  assert.deepEqual(Object.keys(exposed), []);
   assert.equal(Object.keys(api).join(','), 'postMessage');
   const payload = JSON.stringify(Message.raw('main', { x: 1 }).toDictionary());
   api.postMessage(payload);

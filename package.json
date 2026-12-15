@@ -1,6 +1,6 @@
 {
   "name": "webnat",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "A lightweight WebContents-Native bridge library for Electron, supporting raw messages, broadcast, and RPC.",
   "author": "Auhgnayuo",
   "license": "MIT",
@@ -10,7 +10,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=16.14"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -48,9 +48,9 @@
     "contracts:check": "python3 contracts/verify.py"
   },
   "devDependencies": {
-    "@types/node": "^18.19.0",
+    "@types/node": "^16.18.0",
     "electron": "^22.0.2",
-    "tsup": "^8.0.0",
+    "tsup": "7.2.0",
     "typescript": "^5.0.0"
   },
   "peerDependencies": {

@@ -83,7 +83,7 @@ const webnat = Webnat.of(win.webContents); // 每个 WebContents 一个实例
 await win.loadURL(url);                    // 先调用 `Webnat.of`：页面只能看到它加载之前已经准备好的东西
 ```
 
-`Webnat.of` 一次做完全部准备，和其他平台一样：把 `Webnat/{version}` 写进 UA、监听页面发来的消息、并把页面侧的桥（一个 preload 脚本）注册到该 WebContents 所在的 session 上。你不需要自己注册任何东西，也不要配置 `webPreferences.preload`；请保持 `sandbox` 与 `contextIsolation` 开启。
+`Webnat.of` 一次做完全部准备，和其他平台一样：把 `Webnat/{version}` 写进 UA、监听页面发来的消息、并把页面侧的桥（一个 preload 脚本）注册到该 WebContents 所在的 session 上。你不需要自己注册任何东西，也不要配置 `webPreferences.preload`；请保持 `sandbox` 与 `contextIsolation` 开启。兼容旧宿主的 `contextIsolation: false`：preload 会改为仅在主框架直接安装同一字符串桥接，不调用 `contextBridge`；这只是兼容能力，不代表安全建议。
 
 ### 2. 等待 Web 端连接
 

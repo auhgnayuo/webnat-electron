@@ -49,7 +49,10 @@ const otherOrigin = http.createServer(plain);
     const expected = { main: 'object', 'same-origin': 'undefined', 'cross-origin': 'undefined', srcdoc: 'undefined' };
     assert.deepEqual(await scope({}), expected);
     assert.deepEqual(await scope({ nodeIntegrationInSubFrames: true }), expected);
-    return expected;
+    // Legacy hosts may disable isolation. The bridge remains available in the main frame without
+    // calling contextBridge (which throws when contextIsolation is false).
+    assert.deepEqual(await scope({ nodeIntegration: true, contextIsolation: false }), expected);
+    return { isolated: expected, legacyNonIsolated: expected };
   });
 
   await check('Webnat.of registers the bridge itself: two WebContents on a fresh session share one registration and both pages get the bridge', async () => {
