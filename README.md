@@ -21,7 +21,7 @@ A lightweight WebContents-Native bridge library for Electron. Supports multiple 
 This package is private. Install it from the repository and pin a tag:
 
 ```bash
-npm install git+ssh://git@github.com/auhgnayuo/webnat-electron.git#v2.0.1
+npm install git+ssh://git@github.com/auhgnayuo/webnat-electron.git#v2.1.0
 ```
 
 `electron` is an optional peer dependency (`>=22.0.0`); the main entry only uses its types.
@@ -37,9 +37,9 @@ Webnat requires a Web-side implementation and also supports other Native platfor
 | Android (Kotlin) | [webnat-android](https://github.com/auhgnayuo/webnat-android) |
 | HarmonyOS (ArkTS) | [webnat-ohos](https://github.com/auhgnayuo/webnat-ohos) |
 
-## 2.0.1 Data Contract and Migration
+## 2.0.1 Data Contract and Migration (unchanged in 2.1.0)
 
-This 2.0.1 release distinguishes missing values from explicit JSON null. The previously published 2.0.0 contract v1 remains immutable.
+The 2.0.1 release (behavior unchanged in 2.1.0) distinguishes missing values from explicit JSON null. The previously published 2.0.0 contract v1 remains immutable.
 
 Business parameters, results, and notifications accept only null, strings, booleans, finite numbers,
 plain string-keyed records, and arrays, recursively. The public `Param` type supports readonly arrays and accepts undefined only inside containers. Top-level undefined omits the field while explicit null is preserved; nested object undefined keys are omitted and array undefined / holes become null.
@@ -208,4 +208,4 @@ See `contracts/README.md` for versioned golden fixtures and `contracts/CI.md` fo
 
 ## Release
 
-Manual release instructions and migration notes: `RELEASING.md`. Upgrade the Web SDK and native bridge together to 2.0.1.
+Manual release instructions and migration notes: `RELEASING.md`. This release (2.1.0) lowers the minimum Node to >=16.14 and adds support for hosts with `contextIsolation: false`; the wire protocol and contracts are unchanged, so it stays compatible with the Web SDK 2.1.0 and the 2.0.1 Darwin / Android / OHOS bridges.

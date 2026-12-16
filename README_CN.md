@@ -21,7 +21,7 @@
 本包为私有包，从仓库安装并固定 tag：
 
 ```bash
-npm install git+ssh://git@github.com/auhgnayuo/webnat-electron.git#v2.0.1
+npm install git+ssh://git@github.com/auhgnayuo/webnat-electron.git#v2.1.0
 ```
 
 `electron` 是可选的 peer 依赖（`>=22.0.0`）；主入口只使用它的类型。
@@ -37,9 +37,9 @@ Webnat 需要 Web 端实现配合，同时支持其他 Native 平台：
 | Android (Kotlin) | [webnat-android](https://github.com/auhgnayuo/webnat-android) |
 | HarmonyOS (ArkTS) | [webnat-ohos](https://github.com/auhgnayuo/webnat-ohos) |
 
-## 2.0.1 数据约定与迁移
+## 2.0.1 数据约定与迁移（2.1.0 未变）
 
-2.0.1 开始区分字段缺失与显式 JSON null。已发布的 2.0.0 合同 v1 保持不变。
+2.0.1（2.1.0 行为不变）开始区分字段缺失与显式 JSON null。已发布的 2.0.0 合同 v1 保持不变。
 
 业务参数、方法结果及通知只支持 JSON 兼容数据：`null`、`string`、`boolean`、有限 `number`、
 普通字符串键对象和数组，可递归嵌套。`Param` 支持只读数组，并允许对象属性 / 数组元素中的 `undefined`。
@@ -208,4 +208,4 @@ npm test             # build + 单测 + 真实 Electron 22.0.2 集成测试
 
 ## 发布
 
-本次统一为 2.0.1 / v2.0.1。请同步升级 Web SDK 与 Native 桥；手动发布命令与迁移说明见 `RELEASING.md`。
+本次为 2.1.0 / v2.1.0：最低 Node 降到 >=16.14，并支持 `contextIsolation: false` 的宿主；通信协议与合同均不变，因此仍与 Web SDK 2.1.0 以及 2.0.1 的 Darwin / Android / OHOS 原生桥兼容。手动发布命令与迁移说明见 `RELEASING.md`。
